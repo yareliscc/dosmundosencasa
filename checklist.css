@@ -1,0 +1,515 @@
+/* --- ESTILOS GENERALES Y FONDO --- */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 10px;
+  background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 50%, #f6d365 100%);
+  background-attachment: fixed;
+  color: #2c3e50;
+}
+
+/* --- CABECERA UNIFICADA --- */
+.contenedor-cabecera {
+  max-width: 500px;
+  width: 95%;
+  margin: 20px auto 10px auto;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.boton-volver {
+  position: absolute;
+  left: 15px;
+}
+
+.boton-volver a {
+  text-decoration: none;
+  color: #2c3e50;
+  font-size: 0.85em;
+  background: #f1f2f6;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.titulo-principal {
+  font-weight: bold;
+  color: #2c3e50;
+  text-align: center;
+  margin: 0 auto; 
+  font-size: 1.25em;
+}
+
+p.caja-botones-centro {
+  font-size: 0.95em;
+  color: #57606f;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.titulo-principal, .caja-botones-centro {
+  max-width: 500px;
+  width: 95%;
+  margin: 10px auto;
+  font-size: 1.5em;
+  color: #2c3e50;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* --- TARJETA DEL CHECKLIST --- */
+.contenedor-checklist {
+  max-width: 500px;
+  width: 95%;
+  margin: 15px auto 30px auto;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 25px 20px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.titulo-checklist {
+  text-align: center;
+  color: #2c3e50;
+  margin: 0 0 5px 0;
+  font-size: 1.35em;
+}
+
+.subtitulo-checklist {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 0.9em;
+  margin: 0 0 15px 0;
+}
+
+/* Barra de progreso */
+.barra-progreso-checklist {
+  height: 12px;
+  background: #ececec;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progreso-relleno {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2ecc71, #27ae60);
+  transition: width 0.3s ease-in-out;
+}
+
+.contador-tareas {
+  text-align: center;
+  font-size: 0.88em;
+  font-weight: bold;
+  color: #27ae60;
+  margin: 0 0 18px 0;
+}
+
+/* Caja para agregar nuevas tareas */
+.agregar-tarea-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.agregar-tarea-box input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #dcdde1;
+  border-radius: 12px;
+  font-size: 0.95em;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.agregar-tarea-box input:focus {
+  border-color: #8e1c6a;
+}
+
+.agregar-tarea-box button {
+  background: #8e1c6a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0 16px;
+  font-weight: bold;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.agregar-tarea-box button:hover {
+  background: #701553;
+}
+
+/* Secciones de listas */
+.seccion-lista {
+  margin-bottom: 18px;
+}
+
+.seccion-lista h4 {
+  font-size: 1em;
+  color: #2c3e50;
+  margin: 0 0 10px 0;
+  border-bottom: 2px solid #f1f2f6;
+  padding-bottom: 6px;
+}
+
+.lista-tareas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mensaje-vacio {
+  font-size: 0.85em;
+  color: #95a5a6;
+  text-align: center;
+  font-style: italic;
+  margin: 8px 0;
+  display: none;
+}
+
+/* Ítems individuales */
+.item-tarea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  padding: 12px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.item-tarea:hover {
+  border-color: #8e1c6a;
+  background: #fdf2f8;
+}
+
+.tarea-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.check-circulo {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #bdc3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.lista-tareas.completadas .item-tarea {
+  background: #f8f9fa;
+  border-color: #e8f5e9;
+  opacity: 0.85;
+}
+
+.lista-tareas.completadas .check-circulo {
+  background: #2ecc71;
+  border-color: #2ecc71;
+}
+
+.lista-tareas.completadas .texto-tarea {
+  text-decoration: line-through;
+  color: #7f8c8d;
+}
+
+.texto-tarea {
+  font-size: 0.98em;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.btn-eliminar-tarea {
+  background: none;
+  border: none;
+  color: #bdc3c7;
+  font-size: 1.1em;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.btn-eliminar-tarea:hover {
+  color: #e74c3c;
+}
+
+/* Botones inferiores */
+.acciones-checklist {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-reiniciar-tareas, .btn-restaurar-ejemplos {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-reiniciar-tareas {
+  background: #2c3e50;
+  color: white;
+}
+
+.btn-reiniciar-tareas:hover {
+  background: #1a252f;
+}
+
+.btn-restaurar-ejemplos {
+  background: #f1f2f6;
+  color: #57606f;
+}
+
+.btn-restaurar-ejemplos:hover {
+  background: #e2e6ea;
+}
+
+/* --- MODAL HISTORIA SOCIAL DENTRO DEL CHECKLIST --- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.modal-contenido {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 22px 18px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.btn-cerrar-modal {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: #f1f2f6;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: bold;
+  color: #2c3e50;
+  cursor: pointer;
+}
+
+.modal-titulo {
+  margin: 5px 0 6px 0;
+  color: #2c3e50;
+  font-size: 1.25em;
+}
+
+.modal-guia {
+  margin: 0 0 15px 0;
+  color: #57606f;
+  font-size: 0.9em;
+}
+
+.modal-pasos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.paso-modal-card {
+  background: #f8f9fa;
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  padding: 10px 8px;
+  position: relative;
+  text-align: center;
+}
+
+.paso-modal-num {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  background: #2c3e50;
+  color: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paso-modal-card img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+
+.paso-modal-card p {
+  margin: 0;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.btn-completar-modal {
+  width: 100%;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 14px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+.badge-ver-pasos {
+  font-size: 0.72em;
+  background: #fdf2f8;
+  color: #8e1c6a;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-left: 6px;
+  border: 1px solid #f5d0fe;
+}
+
+/* --- ANIMACIÓN DE CONFETI AL COMPLETAR TODO --- */
+.confeti-pieza {
+  position: fixed;
+  top: -15px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  z-index: 10000;
+  pointer-events: none;
+  animation: caerConfeti linear forwards;
+}
+
+@keyframes caerConfeti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.seccion-historia {
+  max-width: 500px;
+  margin: 15px auto;
+  background: rgba(255, 255, 255, 0.9) radial-gradient(circle, rgba(233,30,99,0.1) 0%, rgba(255,255,255,0) 70%);
+  padding: 25px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  box-sizing: border-box;
+}
+.seccion-historia h3 {
+  font-size: 1.4em;
+  text-align: center;
+  color: #2c3e50;
+  margin-top: 5px;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+/* --- GESTOR DE RUTINAS GUARDADAS --- */
+.gestor-rutinas-box {
+  background: #f8f9fa;
+  border: 1px solid #eaeaea;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fila-rutinas {
+  display: flex;
+  gap: 8px;
+}
+
+.fila-rutinas select {
+  flex: 1;
+  padding: 9px 10px;
+  border: 1px solid #dcdde1;
+  border-radius: 10px;
+  font-size: 0.9em;
+  background: white;
+  color: #2c3e50;
+  outline: none;
+}
+
+.btn-borrar-rutina {
+  background: #fff0f0;
+  border: 1px solid #ffcccc;
+  border-radius: 10px;
+  padding: 0 11px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.btn-guardar-rutina {
+  width: 100%;
+  background: #ffffff;
+  color: #8e1c6a;
+  border: 1.5px dashed #8e1c6a;
+  padding: 9px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 0.88em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-guardar-rutina:hover {
+  background: #fdf2f8;
+}

@@ -7,6 +7,15 @@
   <link rel="stylesheet" href="main.css">
   <link rel="stylesheet" href="inicio.css">
   <link rel="stylesheet" href="emociones.css">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#4a90e2">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
 </head>
 <body>
   <div id="aviso-instagram" class="aviso-redes">
@@ -17,113 +26,121 @@
   <div class="pantalla-corporativa">
   
       <nav class="accesos-superiores-izquierda">
-      <!-- Enlace: Quiénes Somos -->
-      <a href="quienes-somos.html" class="link-institucional">Quienes Somos</a>
-	  <a href="quienes-somos.html" class="link-institucional">|</a>
-      <a href="objetivos.html" class="link-institucional">Objetivos</a>
-    </nav>
-    <!-- ESPACIO SUPERIOR (Ocupado por la cabecera degradada del fondo) -->
-    <header class="bloque-superior-vacio"></header>
-	<main class="contenedor-accesos">
-	<div class="caja-botones-centro">  
-	    <!-- Botón 1: Historia Social -->
-		<a class="menu-btn" href="pictograma.html">
-			<img src="imagen.jpg" style="width: 30px; height: 30px; object-fit: contain;"alt="">
-			<span>Historia Social</span>
-		</a>
+        <!-- Enlace: Quiénes Somos -->
+        <a href="quienes-somos.html" class="link-institucional">Quiénes Somos</a>
+	      <a href="quienes-somos.html" class="link-institucional">|</a>
+        <a href="objetivos.html" class="link-institucional">Objetivos</a>
+      </nav>
+    
+      <!-- ESPACIO SUPERIOR (Ocupado por la cabecera degradada del fondo) -->
+      <header class="bloque-superior-vacio"></header>
+	    <main class="contenedor-accesos">
+	      <div class="caja-botones-centro">  
 
-		<!-- Botón 2: Temporizador -->
-		<a class="menu-btn" href="temporizador.html">
-			<img src="temporizador.jpg" style="width: 30px; height: 30px; object-fit: contain;" alt="">
-			<span>Temporizador</span>
-		</a>	
+	          <!-- Botón 1: Historia Social -->
+		        <a class="menu-btn" href="pictograma.html">
+			          <img src="imagen.jpg" style="width: 30px; height: 30px; object-fit: contain;"alt="">
+			          <span>Historia Social</span>
+		        </a>
 
-		<!-- Botón 3: Nuestro Blog -->
-		<a class="menu-btn" href="blog.html">
-			<img src="leer.jpg" style="width: 30px; height: 30px; object-fit: contain;" alt="">
-			<span>Nuestro Blog</span>
-		</a>
+		        <!-- Botón 2: Temporizador -->
+		        <a class="menu-btn" href="temporizador.html">
+			          <img src="temporizador.jpg" style="width: 30px; height: 30px; object-fit: contain;" alt="">
+			          <span>Temporizador</span>
+		        </a>
 
-		<!-- Botón 4: Escríbenos (Gmail Web Directo) -->
-		<a class="menu-btn" href="sugerencia.html">
-			<img src="escribir.jpg" style="width: 30px; height: 30px; object-fit: contain;" alt="">
-			<span>Escríbenos</span>
-		</a>
+            <!-- Botón 3: Checklist -->
+            <a class="menu-btn" href="checklist.html" class="menu-btn">
+              <img src="checklist.jpg" style="width: 30px; height: 30px; object-fit: contain;" alt="">
+			        <span>Checklist de Rutinas Diarias</span> 
+            </a>
 
-		<!-- Botón 5: Síguenos (Redes Sociales) -->
-		<a class="menu-btn" href="redes.html">
-			<img src="seguir.jpg" style="width: 30px; height: 30px; object-fit: contain;" alt="">
-			<span>Síguenos</span>
-		</a>	
-	</div>
+		        <!-- Botón 4: Nuestro Blog -->
+		        <a class="menu-btn" href="blog.html">
+			        <img src="leer.jpg" style="width: 30px; height: 30px; object-fit: contain;" alt="">
+			        <span>Nuestro Blog</span>
+		        </a>
+
+		        <!-- Botón 5: Escríbenos (Gmail Web Directo) -->
+		        <a class="menu-btn" href="sugerencia.html">
+			        <img src="escribir.jpg" style="width: 30px; height: 30px; object-fit: contain;" alt="">
+			        <span>Escríbenos</span>
+		        </a>
+
+		        <!-- Botón 6: Síguenos (Redes Sociales) -->
+		        <a class="menu-btn" href="redes.html">
+			        <img src="seguir.jpg" style="width: 30px; height: 30px; object-fit: contain;" alt="">
+			        <span>Síguenos</span>
+		        </a>	
+	        </div>
 	  </div>
-	  	<!-- TERMÓMETRO DE EMOCIONES RÁPIDO -->
-<div class="caja-emociones">
-  <p class="titulo-emociones">💛 ¿Cómo te sientes hoy?</p>
+	  <!-- TERMÓMETRO DE EMOCIONES RÁPIDO -->
+    <div class="caja-emociones">
+        <p class="titulo-emociones">💛 ¿Cómo te sientes hoy?</p>
   
-  <div class="grid-emociones">
-    <button type="button" class="btn-emocion" onclick="seleccionarEmocion(this, 'feliz')">
-      <video class="video-emocion" src="feliz.mp4#t=0.001" muted loop playsinline preload="auto"></video>
-      <span>Feliz</span>
-    </button>
+        <div class="grid-emociones">
+            <button type="button" class="btn-emocion" onclick="seleccionarEmocion(this, 'feliz')">
+              <video class="video-emocion" src="feliz.mp4#t=0.001" muted loop playsinline preload="auto"></video>
+              <span>Feliz</span>
+            </button>
 
-    <button type="button" class="btn-emocion" onclick="seleccionarEmocion(this, 'triste')">
-      <video class="video-emocion" src="triste.mp4#t=0.001" muted loop playsinline preload="auto"></video>
-      <span>Triste</span>
-    </button>
+            <button type="button" class="btn-emocion" onclick="seleccionarEmocion(this, 'triste')">
+              <video class="video-emocion" src="triste.mp4#t=0.001" muted loop playsinline preload="auto"></video>
+              <span>Triste</span>
+            </button>
 
-    <button type="button" class="btn-emocion" onclick="seleccionarEmocion(this, 'enojado')">
-      <video class="video-emocion" src="enojado.mp4#t=0.001" muted loop playsinline preload="auto"></video>
-      <span>Enojado</span>
-    </button>
+            <button type="button" class="btn-emocion" onclick="seleccionarEmocion(this, 'enojado')">
+              <video class="video-emocion" src="enojado.mp4#t=0.001" muted loop playsinline preload="auto"></video>
+              <span>Enojado</span>
+            </button>
 
-    <button type="button" class="btn-emocion" onclick="seleccionarEmocion(this, 'asustado')">
-      <video class="video-emocion" src="asustado.mp4#t=0.001" muted loop playsinline preload="auto"></video>
-      <span>Asustado</span>
-    </button>
-  </div>
+            <button type="button" class="btn-emocion" onclick="seleccionarEmocion(this, 'asustado')">
+              <video class="video-emocion" src="asustado.mp4#t=0.001" muted loop playsinline preload="auto"></video>
+              <span>Asustado</span>
+            </button>
+          </div>
 
-  <div id="caja-respuesta-emocion" class="respuesta-emocion"></div>
-</div>
-	<div class="caja-botones-frase">  
-	<div class="familia">
+          <div id="caja-respuesta-emocion" class="respuesta-emocion"></div>
+      </div>
+	    <div class="caja-botones-frase">  
+	      <div class="familia">
     
-		<!-- Título de la sección con un emoji tierno -->
-		<h3 class="titulo-seccion">
-			Familias que caminan con nosotros 🤍
-		</h3>
+		      <!-- Título de la sección con un emoji tierno -->
+		      <h3 class="titulo-seccion">
+			      Familias que caminan con nosotros 🤍
+		      </h3>
     
-		<!-- Contenedor animado de los mensajes -->
-		<div class="testimonio-wrapper">                
-			<!-- Testimonio 1 -->
-			<div class="testimonio-item">
-				<p class="testimonio">
-					"Que belleza, te abrazo. Lo haces muy bien mamá."
-				</p>
-				<span class="autor">— @jesuspasoapasoc</span>
-			</div>        
-			<!-- Testimonio 2 -->
-			<div class="testimonio-item">
-				<p class="testimonio">
-					"En casa desde que trabajamos la anticipación, han bajado las crisis. Hay dias de días. Pero si nos ha funcionado."
-				</p>
-				<span class="autor">— @ycccanelon</span>
-			</div> 
-			<!-- Testimonio 3 -->
-			<div class="testimonio-item">
-				<p class="testimonio">
-					"Cada paso es espectacular me encanta verlos crecer aunque sea a la distancia..."
-				</p>
-				<span class="autor">— @adry_original_girl</span>
-			</div>             
-		</div>
-	</div>
-	</div>
-<!-- BOTÓN COMPARTIR CON OTRA FAMILIA -->
-<button type="button" class="btn-compartir-familia" onclick="compartirConFamilia()">
-  <span>💚 Compártenos con otra familia</span>
-</button>
-    </main>
+		      <!-- Contenedor animado de los mensajes -->
+		      <div class="testimonio-wrapper">                
+			    <!-- Testimonio 1 -->
+			      <div class="testimonio-item">
+				        <p class="testimonio">
+					        "Que belleza, te abrazo. Lo haces muy bien mamá."
+				        </p>
+				        <span class="autor">— @jesuspasoapasoc</span>
+			      </div>        
+			      <!-- Testimonio 2 -->
+			      <div class="testimonio-item">
+				        <p class="testimonio">
+					        "En casa desde que trabajamos la anticipación, han bajado las crisis. Hay dias de días. Pero si nos ha funcionado."
+				        </p>
+				        <span class="autor">— @ycccanelon</span>
+			      </div> 
+			      <!-- Testimonio 3 -->
+			      <div class="testimonio-item">
+				        <p class="testimonio">
+					        "Cada paso es espectacular me encanta verlos crecer aunque sea a la distancia..."
+				        </p>
+				        <span class="autor">— @adry_original_girl</span>
+			      </div>             
+		      </div>
+	      </div>
+	    </div>
+      <!-- BOTÓN COMPARTIR CON OTRA FAMILIA -->
+      <button type="button" class="btn-compartir-familia" onclick="compartirConFamilia()">
+         <span>💚 Compártenos con otra familia</span>
+      </button>
+  </main>
 		<!-- Bloque de Frase Inspiradora -->
 		<div class= "frase-motivo">
 		<p class="mi-frase">
@@ -136,7 +153,6 @@
 			<p class="texto-marca-red">@dosmundosencasa</p>
 		</div>
 	</div>
-
   <script>
     // Asegura que la navegación ocurra en la misma pestaña
     window.onload = function() {

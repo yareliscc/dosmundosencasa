@@ -6,6 +6,15 @@
     <title>Redes Sociales - Crianza en dos mundos</title>
 	<link rel="stylesheet" href="main.css">
 	<link rel="stylesheet" href="redes.css">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#4a90e2">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
 </head>
 <body>
     <nav class="accesos-superiores-izquierda">

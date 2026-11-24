@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist de Rutinas - Crianza en dos mundos</title>
+  <link rel="stylesheet" href="checklist.css">
+  <link rel="stylesheet" href="main.css">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#4a90e2">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
+</head>
+<body>
+        <!-- Botón flotante para regresar al inicio -->
+  <nav class="accesos-superiores-izquierda">
+      <a href="index.html" class="link-institucional">         
+        <img src="images.jpg" alt="Volver">
+        <span>← Volver al inicio </span>
+      </a>
+        <a > |  </a>
+      <a href="checklistSemanal.html" class="link-institucional">CheckList Semanal</a>
+  </nav>
+  
+  <!-- Cabecera idéntica a tu página de Historias Sociales -->
+  <div class="pantalla-corporativa">
+      <div class="seccion-historia">
+	      <!-- SELECCIÓN POR COMBO (SELECT) -->
+	      <h1 class="caja-botones-centro">Checklist Diario</h1>
+        <p class="caja-botones-centro">Organiza el día paso a paso y celebra cada logro en casa 💛</p>
+
+      <!-- Tarjeta principal del Checklist -->
+      <div class="contenedor-checklist">
+        <h3 class="titulo-checklist">✅ Mis Tareas del Día</h3>
+        <p class="subtitulo-checklist">Toca una tarea cuando la hayas terminado</p>
+
+        <!-- Barra de progreso -->
+        <div class="barra-progreso-checklist">
+            <div id="progreso-checklist" class="progreso-relleno"></div>
+        </div>
+        <p id="texto-contador-tareas" class="contador-tareas">0 de 0 tareas hechas</p>
+
+        <!-- Agregar tarea personalizada -->
+       <div class="agregar-tarea-box">
+         <input type="text" id="input-nueva-tarea" placeholder="Escribe una tarea (ej. Ordenar juguetes)..." onkeypress="if(event.key==='Enter') agregarTarea()">
+         <button type="button" onclick="agregarTarea()">+ Agregar</button>
+        </div>
+        <!-- Gestor de Rutinas Guardadas -->
+        <div class="gestor-rutinas-box">
+          <div class="fila-rutinas">
+            <select id="selector-rutinas-guardadas" onchange="cargarRutinaGuardada()">
+                <option value="">📂 Cargar una rutina guardada...</option>
+            </select>
+            <button type="button" class="btn-borrar-rutina" onclick="eliminarRutinaGuardada()" title="Borrar rutina seleccionada">🗑️</button>
+          </div>
+          <button type="button" class="btn-guardar-rutina" onclick="guardarRutinaActual()">
+            💾 Guardar esta lista como rutina
+          </button>
+        </div>
+        <!-- Lista de tareas POR HACER -->
+        <div class="seccion-lista">
+          <h4>📌 Por hacer</h4>
+         <ul id="lista-por-hacer" class="lista-tareas"></ul>
+        <p id="vacio-por-hacer" class="mensaje-vacio">¡No quedan tareas pendientes por ahora! 🎉</p>
+        </div>
+
+        <!-- Lista de tareas HECHAS -->
+        <div class="seccion-lista">
+        <h4>🌟 ¡Hechas!</h4>
+         <ul id="lista-hechas" class="lista-tareas completadas"></ul>
+         <p id="vacio-hechas" class="mensaje-vacio">Aún no has completado tareas hoy.</p>
+        </div>
+
+        <!-- Botones de control -->
+        <div class="acciones-checklist">
+         <button type="button" class="btn-reiniciar-tareas" onclick="reiniciarTareas()">🔄 Reiniciar día</button>
+         <button type="button" class="btn-restaurar-ejemplos" onclick="restaurarEjemplos()">📋 Cargar ejemplo</button>
+        </div>
+      </div>
+    </div>
+     </div>
+     <!-- Ventana emergente (Modal) para mostrar la Historia Social de la tarea -->
+<div id="modal-historia-tarea" class="modal-overlay" onclick="if(event.target===this) cerrarModalHistoria()">
+  <div class="modal-contenido">
+    <button type="button" class="btn-cerrar-modal" onclick="cerrarModalHistoria()">✕</button>
+    <h3 id="modal-titulo-tarea" class="modal-titulo">Historia Social</h3>
+    <p id="modal-guia-tarea" class="modal-guia">Sigue estos pasos:</p>
+    
+    <!-- Aquí se cargan los pictogramas paso a paso -->
+    <div id="modal-pasos-grid" class="modal-pasos-grid"></div>
+
+    <button type="button" id="btn-completar-desde-modal" class="btn-completar-modal">
+      ✅ ¡Listo, ya la hice!
+    </button>
+  </div>
+</div>
+
+  <script src="checklist.js"></script>
+</body>
+</html>

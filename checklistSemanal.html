@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crea la Rutina de la Semana</title>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="checklistSemanal.css">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#4a90e2">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
+</head>
+<body>
+  <nav class="accesos-superiores-izquierda">
+    <a href="index.html" class="link-institucional">         
+      <img src="images.jpg" alt="Volver">
+      <span>← Volver al inicio</span>
+    </a>
+    <span> | </span>
+    <a href="checklist.html" class="link-institucional">CheckList Diario</a>
+  </nav>
+
+  <main class="pantalla-corporativa">
+      <section id="dmec-checklist" class="dmec-week-wrapper" aria-label="Planificador semanal con fechas">
+          <!-- Marca de agua (invisible en pantalla, visible al imprimir) -->
+         <img src="logo_pie.jpg" alt="" aria-hidden="true" class="dmec-print-watermark">
+
+  <header class="dmec-week-header">
+        <header class="dmec-week-header">
+          <h2 class="current-day-title">📅 Mi Rutina Semanal</h2>
+          <p class="current-day">Toca cada tarea cuando la completes. ¡Tu avance se guarda solo!</p>
+
+          <!-- Selector de fecha -->
+          <div class="dmec-date-controls">
+            <button type="button" id="dmec-prev-week" class="dmec-nav-btn" aria-label="Semana anterior">◀ Anterior</button>
+            <label class="dmec-date-picker-label">
+              Semana del: 
+              <input type="date" id="dmec-week-picker">
+            </label>
+            <button type="button" id="dmec-next-week" class="dmec-nav-btn" aria-label="Semana siguiente">Siguiente ▶</button>
+          </div>
+        </header>
+
+        <!-- Cuadrícula de los 7 días con fechas -->
+        <div id="dmec-week-grid" class="dmec-week-grid"></div>
+
+        <!-- Botones inferiores -->
+        <footer class="dmec-week-footer">
+          <button type="button" id="dmec-reset-week" class="dmec-action-btn">🔄 Desmarcar toda la semana</button>
+          <button type="button" onclick="window.print()" class="dmec-action-btn">🖨️ Imprimir / Guardar PDF</button>
+        </footer>
+
+      </section>
+  
+  </main>
+
+  <script src="checklistSemanal.js"></script>
+</body>
+</html>
