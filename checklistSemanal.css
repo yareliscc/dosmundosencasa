@@ -442,3 +442,67 @@
     height: 28px !important;
   }
 }
+/* Contenedor principal de cada tarea */
+.dmec-task {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 8px;
+}
+
+/* Contenido clickeable: check + pictograma + texto */
+.dmec-task-content {
+  display: flex;
+  flex-direction: column; /* Apila los elementos verticalmente */
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Tamaño cómodo para el pictograma */
+.dmec-task-picto {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Texto legible sin partir palabras a la mitad */
+.dmec-task-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1e293b;
+  word-break: normal; /* Evita que corte "comer" en "co-me-r" */
+  overflow-wrap: break-word;
+}
+
+/* Ubicar el check arriba a la izquierda y la X arriba a la derecha */
+.dmec-task-check {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 1rem;
+}
+
+.dmec-del {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.dmec-del:hover {
+  color: #ef4444;
+}

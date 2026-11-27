@@ -4,8 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Tareas base con sus IDs reales de ARASAAC (igual que en tu Checklist Diario)
   const defaultDayTasks = [
-    { text: "Hacer la cama", pictoId: 2436, done: false },
-    { text: "Lavarse los dientes", pictoId: 31880, done: false }
+     { id: 31880, palabra: "Cepillar dientes" }
   ];
 
   let allWeeksData = JSON.parse(localStorage.getItem('dmec_dated_weeks_v1')) || {};
@@ -40,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Busca el pictograma en ARASAAC (primero la frase completa, luego la palabra clave principal)
-  async function buscarPictogramaArasaac(texto) {
+    async function buscarPictogramaArasaac(texto) {
     const fraseLimpia = texto.toLowerCase().replace(/[¿?¡!.,]/g, '').trim();
     const palabrasIgnoradas = ['el', 'la', 'los', 'las', 'un', 'una', 'de', 'del', 'a', 'al', 'y', 'en', 'mi', 'mis', 'para', 'con', 'me', 'te', 'se', 'nos'];
 
@@ -52,9 +51,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     candidatos.push(...palabrasClave);
 
+    const dominioArasaac = "https://api.arasaac.org";
+    const rutaBusqueda = "/v1/pictograms/es/search/";
+
     for (const termino of candidatos) {
       try {
-        const resp = await fetch(`https://arasaac.org{encodeURIComponent(termino)}`);
+        // Ahora 'termino' sí existe aquí adentro
+        const url = dominioArasaac + rutaBusqueda + encodeURIComponent(termino);
+        const resp = await fetch(url);
         if (resp.ok) {
           const datos = await resp.json();
           if (datos && datos[0] && datos[0]._id) {
@@ -67,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     return null;
   }
+
 
   function renderWeek() {
     pickerEl.value = formatDateKey(currentMonday);
@@ -109,13 +114,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const checkSpan = document.createElement('span');
         checkSpan.className = 'dmec-task-check';
-        checkSpan.textContent = task.done ? '✅' : '⬜';
+        checkSpan.textContent = task.done ? '✅' : '';
         contentWrapper.appendChild(checkSpan);
 
         // Si la tarea tiene pictograma de ARASAAC, lo muestra
         if (task.pictoId) {
           const img = document.createElement('img');
-          img.src = `https://arasaac.org{task.pictoId}/${task.pictoId}_500.png`;
+          img.src = `https://static.arasaac.org/pictograms/${task.pictoId}/${task.pictoId}_500.png`;
           img.alt = task.text;
           img.className = 'dmec-task-picto';
           img.referrerPolicy = 'no-referrer';
@@ -192,6 +197,22 @@ document.addEventListener('DOMContentLoaded', () => {
     renderWeek();
   };
 
+  function lanzarConfeti() {
+  const colores = ['#ff6b6b', '#feca57', '#48dbfb', '#1dd1a1', '#ff9ff3', '#8e1c6a'];
+  for (let i = 0; i < 65; i++) {
+    const confeti = document.createElement('div');
+    confeti.className = 'confeti-pieza';
+    confeti.style.left = (Math.random() * 100) + 'vw';
+    confeti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+    confeti.style.width = (Math.random() * 8 + 6) + 'px';
+    confeti.style.height = (Math.random() * 8 + 6) + 'px';
+    confeti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    confeti.style.animationDelay = (Math.random() * 0.4) + 's';
+    document.body.appendChild(confeti);
+    setTimeout(() => { confeti.remove(); }, 4500);
+  }
+}
+
   document.getElementById('dmec-reset-week').onclick = () => {
     for (let i = 0; i < 7; i++) {
       const d = new Date(currentMonday);
@@ -207,3 +228,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderWeek();
 });
+
